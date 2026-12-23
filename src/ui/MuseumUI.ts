@@ -35,6 +35,18 @@ export class MuseumUI {
   private devSummary = document.getElementById('dev-modal-summary')!;
   private devFilter = document.getElementById('dev-mesh-filter') as HTMLInputElement;
   private devList = document.getElementById('dev-mesh-list')!;
+  private mascotEl = document.getElementById('brain-mascot');
+  private mascotBubbleEl = document.getElementById('mascot-bubble');
+  private mascotTimer = 0;
+  private mascotIdx = 0;
+  private readonly mascotQuotes = [
+    '当意识凝视大脑，深渊也在凝视自己。',
+    '在颅腔的永夜里，微弱的电光拼出了整座宇宙。',
+    '它没有痛觉神经，却能梦出世间一切痛与美。',
+    '两亿根纤维一旦沉默，一个灵魂便可能一分为二。',
+    '你所确信的“此刻”，或许只是大脑迟到的剪辑。',
+    '拉低左侧透明度滑块，窥见皮层之下的隐秘器官。',
+  ];
 
   private catalog: MeshCatalogEntry[] = [];
   private pillButtons = new Map<string, HTMLButtonElement>();
@@ -128,6 +140,27 @@ export class MuseumUI {
     document.getElementById('btn-export-json')?.addEventListener('click', () => {
       this.downloadMeshJson();
     });
+
+    const triggerMascot = () => {
+      if (!this.mascotEl || !this.mascotBubbleEl) return;
+      this.mascotIdx = (this.mascotIdx + 1) % this.mascotQuotes.length;
+      this.mascotBubbleEl.textContent = this.mascotQuotes[this.mascotIdx];
+      this.mascotEl.classList.remove('hopping');
+      void this.mascotEl.offsetWidth;
+      this.mascotEl.classList.add('hopping', 'show-bubble');
+      window.clearTimeout(this.mascotTimer);
+      this.mascotTimer = window.setTimeout(() => {
+        this.mascotEl?.classList.remove('show-bubble');
+      }, 3600);
+    };
+
+    this.mascotEl?.addEventListener('click', triggerMascot);
+    this.mascotEl?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerMascot();
+      }
+    });
   }
 
   public updateOpacityUI(opacity: number): void {
@@ -151,8 +184,11 @@ export class MuseumUI {
 
     if (!region) {
       this.cardEl.classList.add('hidden');
+      this.mascotEl?.classList.remove('card-open');
       return;
     }
+
+    this.mascotEl?.classList.add('card-open');
 
     this.cardEl.style.setProperty('--card-accent', region.color);
     const timelineHtml = region.timeline
@@ -172,15 +208,29 @@ export class MuseumUI {
         <div class="ref-item">
           <p class="ref-title">${escapeHtml(ref.title)}</p>
           <p class="ref-meta">${escapeHtml(ref.authors)} · ${escapeHtml(ref.year)} · ${escapeHtml(ref.venue)}</p>
-          ${
-            ref.url
-              ? `<a class="ref-link" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">打开文献链接 ↗</a>`
-              : `<span class="ref-doi">DOI：${escapeHtml(ref.doi)}</span>`
-          }
+          <div class="ref-actions">
+            ${
+              ref.doi && ref.doi !== '待核实'
+                ? `<span class="ref-doi ref-doi-verified">DOI：${escapeHtml(ref.doi)}</span>`
+                : ''
+            }
+            ${
+              ref.url
+                ? `<a class="ref-link" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">打开文献 / 资料 ↗</a>`
+                : `<span class="ref-doi">DOI：${escapeHtml(ref.doi)}</span>`
+            }
+          </div>
           ${ref.note ? `<p class="ref-note">${escapeHtml(ref.note)}</p>` : ''}
         </div>
       `,
       )
+      .join('');
+
+    const experimentHtml = region.experiment
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map((p) => `<p class="card-body">${escapeHtml(p)}</p>`)
       .join('');
 
     this.cardContentEl.innerHTML = `
@@ -193,22 +243,22 @@ export class MuseumUI {
       </header>
 
       <section class="card-section">
-        <h3 class="card-section-title">一句话人设</h3>
+        <h3 class="card-section-title">卷首题记</h3>
         <p class="card-tagline">${escapeHtml(region.tagline)}</p>
       </section>
 
       <section class="card-section">
-        <h3 class="card-section-title">历史发现时间线</h3>
+        <h3 class="card-section-title">历史发现脉络</h3>
         <ol class="timeline">${timelineHtml}</ol>
       </section>
 
       <section class="card-section">
-        <h3 class="card-section-title">经典 / 诡异实验过程</h3>
-        <p class="card-body">${escapeHtml(region.experiment)}</p>
+        <h3 class="card-section-title">经典实验与病例纪实</h3>
+        ${experimentHtml}
       </section>
 
       <section class="card-section">
-        <h3 class="card-section-title">延伸文献（待核实占位）</h3>
+        <h3 class="card-section-title">延伸文献与档案</h3>
         <div class="ref-list">${refsHtml}</div>
       </section>
 

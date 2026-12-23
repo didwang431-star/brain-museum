@@ -92,7 +92,7 @@ export class BrainScene {
     }
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0x060a14, 0.068);
+    this.scene.fog = new THREE.FogExp2(0xede4d0, 0.042);
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
@@ -108,7 +108,7 @@ export class BrainScene {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(width, height);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.18;
+    this.renderer.toneMappingExposure = 1.06;
     container.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -129,34 +129,37 @@ export class BrainScene {
   }
 
   private setupLighting(): void {
-    const hemi = new THREE.HemisphereLight(0xbddaff, 0x162238, 0.85);
+    // 复古博物志柔和书房天光：暖象牙顶光 + 暖木桌面反射
+    const hemi = new THREE.HemisphereLight(0xfffaf0, 0xb89f78, 1.05);
     this.scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xfff5eb, 1.55);
-    key.position.set(5, 6, 5);
+    // 主光：柔和自然窗光，雕塑般刻画脑沟阴影层次
+    const key = new THREE.DirectionalLight(0xfff6e5, 1.48);
+    key.position.set(4.5, 6.2, 4.8);
     this.scene.add(key);
 
-    const fill = new THREE.DirectionalLight(0x6ec5ff, 0.72);
-    fill.position.set(-5, 2, 3);
+    // 侧辅光：微带墨绿灰的冷调反光，避免暗部发脏
+    const fill = new THREE.DirectionalLight(0x9fb8ad, 0.62);
+    fill.position.set(-5.2, 2.2, 3.0);
     this.scene.add(fill);
 
-    // 冷色轮廓背光，勾勒暗部脑沟轮廓
-    const rim = new THREE.DirectionalLight(0x4ef2d2, 0.85);
-    rim.position.set(-2, 4, -6);
+    // 轮廓背光：暖暗金色边缘光，把象牙脑轮廓从米纸背景中清晰托出
+    const rim = new THREE.DirectionalLight(0xd9b878, 0.78);
+    rim.position.set(-2.5, 3.8, -5.5);
     this.scene.add(rim);
 
-    const bottom = new THREE.PointLight(0x3a64b0, 0.9, 12);
-    bottom.position.set(0, -3.2, 0);
+    const bottom = new THREE.PointLight(0xd2bd96, 0.65, 12);
+    bottom.position.set(0, -3.0, 0);
     this.scene.add(bottom);
   }
 
   private setupVitrineBackdrop(): void {
-    // 展柜底部全息光环（紧贴脑干下方，烘托漂浮展品感）
-    const ringGeo = new THREE.RingGeometry(1.18, 1.21, 96);
+    // 复古黄铜解剖图谱同心刻度环
+    const ringGeo = new THREE.RingGeometry(1.16, 1.185, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x5ec8ff,
+      color: 0x9b7738,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.42,
       side: THREE.DoubleSide,
     });
     const ring = new THREE.Mesh(ringGeo, ringMat);
@@ -165,11 +168,11 @@ export class BrainScene {
     this.pedestalRing = ring;
     this.scene.add(ring);
 
-    const outerRingGeo = new THREE.RingGeometry(1.56, 1.575, 96);
+    const outerRingGeo = new THREE.RingGeometry(1.54, 1.552, 96);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0x4ef2d2,
+      color: 0x1f4035,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.24,
       side: THREE.DoubleSide,
     });
     const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
@@ -177,28 +180,55 @@ export class BrainScene {
     outerRing.position.y = -1.2;
     this.scene.add(outerRing);
 
-    // 圆形柔光尘埃贴图，避免方形像素点
+    const innerRingGeo = new THREE.RingGeometry(0.76, 0.77, 72);
+    const innerRingMat = new THREE.MeshBasicMaterial({
+      color: 0x9b7738,
+      transparent: true,
+      opacity: 0.22,
+      side: THREE.DoubleSide,
+    });
+    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
+    innerRing.rotation.x = -Math.PI / 2;
+    innerRing.position.y = -1.2;
+    this.scene.add(innerRing);
+
+    // 十字方位细线（仿古医学插画坐标线）
+    const crossMat = new THREE.LineBasicMaterial({
+      color: 0x8f713a,
+      transparent: true,
+      opacity: 0.2,
+    });
+    const crossPts = [
+      new THREE.Vector3(-1.82, -1.2, 0),
+      new THREE.Vector3(1.82, -1.2, 0),
+      new THREE.Vector3(0, -1.2, -1.82),
+      new THREE.Vector3(0, -1.2, 1.82),
+    ];
+    const crossGeo = new THREE.BufferGeometry().setFromPoints(crossPts);
+    this.scene.add(new THREE.LineSegments(crossGeo, crossMat));
+
+    // 柔和圆形金尘贴图
     const dotCanvas = document.createElement('canvas');
     dotCanvas.width = 32;
     dotCanvas.height = 32;
     const dotCtx = dotCanvas.getContext('2d');
     if (dotCtx) {
       const grad = dotCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, 'rgba(180, 230, 255, 1)');
-      grad.addColorStop(0.45, 'rgba(120, 200, 255, 0.45)');
-      grad.addColorStop(1, 'rgba(120, 200, 255, 0)');
+      grad.addColorStop(0, 'rgba(155, 119, 56, 0.65)');
+      grad.addColorStop(0.5, 'rgba(155, 119, 56, 0.2)');
+      grad.addColorStop(1, 'rgba(155, 119, 56, 0)');
       dotCtx.fillStyle = grad;
       dotCtx.fillRect(0, 0, 32, 32);
     }
     const dotTexture = new THREE.CanvasTexture(dotCanvas);
 
-    // 柔和漂浮尘埃粒子，营造暗黑博物馆展柜景深
-    const particleCount = 120;
+    // 书房阳光里的轻微浮尘
+    const particleCount = 75;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
-      const r = 2.8 + Math.random() * 5.0;
+      const r = 2.8 + Math.random() * 4.8;
       const theta = Math.random() * Math.PI * 2;
-      const y = (Math.random() - 0.45) * 4.2;
+      const y = (Math.random() - 0.45) * 4.0;
       positions[i * 3] = Math.cos(theta) * r;
       positions[i * 3 + 1] = y;
       positions[i * 3 + 2] = Math.sin(theta) * r;
@@ -207,12 +237,11 @@ export class BrainScene {
     pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const pMat = new THREE.PointsMaterial({
       map: dotTexture,
-      color: 0x93d5ff,
-      size: 0.065,
+      color: 0xa07c3c,
+      size: 0.055,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.45,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
     });
     this.scene.add(new THREE.Points(pGeo, pMat));
   }
@@ -388,7 +417,7 @@ export class BrainScene {
     this.brainGroup = wrapper;
     this.scene.add(wrapper);
 
-    // 计算每个展品脑区的真实包围盒中心，用于镜头精准飞近
+    // 计算每个展品脑区的真实包围盒中心
     this.scene.updateMatrixWorld(true);
     for (const exhibit of this.config.regions) {
       const list = this.regionMeshes.get(exhibit.id) ?? [];
@@ -418,66 +447,67 @@ export class BrainScene {
       const accent = new THREE.Color(exhibit.color);
       if (exhibit.isDeepStructure) {
         return new THREE.MeshStandardMaterial({
-          color: accent.clone().lerp(new THREE.Color(0xeaf8ff), 0.18),
+          color: accent.clone().lerp(new THREE.Color(0xf6efe0), 0.14),
           emissive: accent.clone(),
-          emissiveIntensity: 0.65,
-          roughness: 0.24,
-          metalness: 0.15,
+          emissiveIntensity: 0.28,
+          roughness: 0.36,
+          metalness: 0.08,
           transparent: false,
           opacity: 1,
           depthWrite: true,
         });
       }
-      // 外层展品脑区：保留脑沟真实光影质感，轻微融入展品主色
+      // 外层展品脑区：复古手绘水彩晕染感，叠加于象牙石膏解剖脑表面
       return new THREE.MeshStandardMaterial({
-        color: new THREE.Color(0x9cb7d6).lerp(accent, 0.34),
+        color: new THREE.Color(0xdccfb6).lerp(accent, 0.56),
         emissive: accent.clone(),
-        emissiveIntensity: 0.12,
-        roughness: 0.45,
-        metalness: 0.08,
+        emissiveIntensity: 0.06,
+        roughness: 0.58,
+        metalness: 0.04,
         transparent: true,
         opacity: this.cortexOpacity,
       });
     }
 
     if (isOuterCortex) {
+      // 古董象牙石膏 / 硫酸描图纸质感，在暖米纸上凸显清晰脑沟阴影
       return new THREE.MeshStandardMaterial({
-        color: new THREE.Color(0x88a2c4),
-        emissive: new THREE.Color(0x0b1a33),
-        emissiveIntensity: 0.16,
-        roughness: 0.52,
-        metalness: 0.08,
+        color: new THREE.Color(0xd8cbb2),
+        emissive: new THREE.Color(0x3d3221),
+        emissiveIntensity: 0.04,
+        roughness: 0.64,
+        metalness: 0.02,
         transparent: true,
         opacity: this.cortexOpacity,
       });
     }
 
-    // 非展品深层/小脑/脑干结构
+    // 非展品深层/小脑/脑干结构（复古博物志矿物水彩配色）
     const tintByCategory: Record<string, number> = {
-      cerebellum: 0x6f84a3,
-      brainstem: 0x6c7c96,
-      diencephalon: 0x7b98b8,
-      deep_grey: 0x6a9bb0,
-      white_matter: 0xaabed4,
-      arteries: 0xd15b6d,
-      veins_sinuses: 0x4c79c7,
-      cranial_nerves: 0xd8c37a,
-      tracts: 0x7ac7c4,
-      ventricles: 0x57b8ff,
-      meninges_dura: 0x6d7d96,
+      cerebellum: 0xbba98a,
+      brainstem: 0xafa084,
+      diencephalon: 0xc2b396,
+      deep_grey: 0x99aba0,
+      white_matter: 0xe6dcc8,
+      arteries: 0xa13b35,
+      veins_sinuses: 0x3b5973,
+      cranial_nerves: 0xb38c40,
+      tracts: 0x4b7f76,
+      ventricles: 0x4b7b94,
+      meninges_dura: 0xa89b84,
     };
 
-    const hex = tintByCategory[category] ?? 0x7a92b0;
+    const hex = tintByCategory[category] ?? 0xc4b69b;
     const isSoftOverlay = category === 'meninges_dura' || category === 'ventricles';
 
     return new THREE.MeshStandardMaterial({
       color: new THREE.Color(hex),
-      emissive: new THREE.Color(hex).multiplyScalar(0.1),
-      emissiveIntensity: 0.18,
-      roughness: 0.55,
-      metalness: 0.08,
+      emissive: new THREE.Color(hex).multiplyScalar(0.06),
+      emissiveIntensity: 0.08,
+      roughness: 0.62,
+      metalness: 0.03,
       transparent: isSoftOverlay,
-      opacity: isSoftOverlay ? 0.35 : 0.92,
+      opacity: isSoftOverlay ? 0.35 : 0.94,
       depthWrite: !isSoftOverlay,
     });
   }
@@ -502,7 +532,10 @@ export class BrainScene {
 
   public selectRegion(regionId: string | null): void {
     this.selectedRegionId = regionId;
+
     if (!regionId) {
+      this.targetCortexOpacity = 0.85;
+      this.callbacks.onOpacityAutoChange?.(0.85);
       this.applyMaterialStates();
       this.callbacks.onSelectRegion(null);
       return;
@@ -511,23 +544,19 @@ export class BrainScene {
     const exhibit = this.regionMap.get(regionId);
     if (!exhibit) return;
 
-    // 选中深层结构时自动变透；从深层切回外层皮层展品时自动恢复清晰度
-    if (exhibit.isDeepStructure && this.cortexOpacity > exhibit.recommendedCortexOpacity) {
-      this.targetCortexOpacity = exhibit.recommendedCortexOpacity;
-      this.callbacks.onOpacityAutoChange?.(exhibit.recommendedCortexOpacity);
-    } else if (!exhibit.isDeepStructure && this.cortexOpacity < 0.65) {
-      this.targetCortexOpacity = exhibit.recommendedCortexOpacity;
-      this.callbacks.onOpacityAutoChange?.(exhibit.recommendedCortexOpacity);
-    }
+    // 聚光灯模式：选中任意展品时，把外层皮层提示滑块同步至半透明态，突出主角
+    const autoOpacity = exhibit.isDeepStructure ? 0.18 : 0.24;
+    this.targetCortexOpacity = autoOpacity;
+    this.callbacks.onOpacityAutoChange?.(autoOpacity);
 
+    // 镜头温和飞近并保持完整优雅的大脑轮廓在左右栏之间
     const center = this.regionCenters.get(regionId) ?? DEFAULT_TARGET;
     const [ox, oy, oz] = exhibit.cameraOffset;
-    const endPos = center.clone().add(new THREE.Vector3(ox * 1.28, oy * 1.22, oz * 1.28));
+    const endPos = center.clone().add(new THREE.Vector3(ox * 1.28, oy * 1.24, oz * 1.28));
 
-    // 当右侧弹出阅读卡时，稍微把观察点向右偏移一点，使脑区舒适落在画面中央空白区
     const viewDir = new THREE.Vector3().subVectors(center, endPos).normalize();
     const rightVec = new THREE.Vector3().crossVectors(viewDir, new THREE.Vector3(0, 1, 0)).normalize();
-    const adjustedTarget = center.clone().addScaledVector(rightVec, 0.42);
+    const adjustedTarget = center.clone().addScaledVector(rightVec, 0.32);
 
     this.animateCameraTo(endPos, adjustedTarget, 820);
     this.applyMaterialStates();
@@ -565,8 +594,7 @@ export class BrainScene {
 
   private applyMaterialStates(): void {
     const cortexTransparent = this.cortexOpacity < 0.96;
-    const selectedExhibit = this.selectedRegionId ? this.regionMap.get(this.selectedRegionId) ?? null : null;
-    const focusingDeep = Boolean(selectedExhibit?.isDeepStructure);
+    const hasSelection = Boolean(this.selectedRegionId);
 
     for (const m of this.meshMetas) {
       const exhibit = m.exhibitId ? this.regionMap.get(m.exhibitId) ?? null : null;
@@ -574,56 +602,83 @@ export class BrainScene {
       const isHovered = Boolean(m.exhibitId && m.exhibitId === this.hoveredRegionId);
 
       if (m.isOuterCortex) {
-        // 如果某个外层展品正被选中或悬停，适当保留更高可见度
         let targetOpacity = this.cortexOpacity;
         if (isSelected && exhibit) {
-          targetOpacity = Math.max(this.cortexOpacity, 0.88);
+          targetOpacity = 1;
+        } else if (hasSelection) {
+          // 其余外皮化作优雅通透的淡米色描图纸半透明轮廓
+          targetOpacity = Math.min(this.cortexOpacity, 0.22);
         } else if (isHovered && exhibit) {
-          targetOpacity = Math.max(this.cortexOpacity, 0.72);
+          targetOpacity = Math.max(this.cortexOpacity, 0.78);
         }
 
-        // 多层重叠脑沟在低透明度下会叠加发白，采用平滑指数曲线让透明外壳像通透玻璃罩
         const visualOpacity =
-          targetOpacity >= 0.88 ? targetOpacity : Math.pow(targetOpacity, 1.65) * 0.82;
+          isSelected
+            ? 0.999
+            : hasSelection
+              ? Math.pow(targetOpacity, 1.35) * 0.42
+              : targetOpacity >= 0.88
+                ? targetOpacity
+                : Math.pow(targetOpacity, 1.55) * 0.78;
 
         m.material.opacity = visualOpacity;
-        m.material.transparent = cortexTransparent || visualOpacity < 0.99;
-        m.material.depthWrite = visualOpacity >= 0.86;
-        m.mesh.visible = targetOpacity > 0.02;
-        m.mesh.renderOrder = visualOpacity < 0.86 ? 2 : 0;
-      } else if (!exhibit && !m.isSecondary) {
-        // 聚焦深层展品（海马体/胼胝体）时，把周围非展品深层核团轻轻调淡，让主角如宝石般浮现
-        if (focusingDeep && this.cortexOpacity <= PASSTHROUGH_THRESHOLD) {
+        m.material.transparent = isSelected || cortexTransparent || visualOpacity < 0.99;
+        m.material.depthWrite = isSelected || visualOpacity >= 0.86;
+        m.mesh.visible = isSelected || targetOpacity > 0.02;
+        m.mesh.renderOrder = isSelected ? 999 : visualOpacity < 0.86 ? 2 : 0;
+      } else if (!isSelected && !m.isSecondary) {
+        if (hasSelection) {
           m.material.transparent = true;
-          m.material.opacity = 0.24;
+          m.material.opacity = 0.12;
           m.material.depthWrite = false;
+          m.mesh.renderOrder = 1;
         } else {
           const isSoftOverlay = m.category === 'meninges_dura' || m.category === 'ventricles';
           m.material.transparent = isSoftOverlay;
           m.material.opacity = m.baseOpacity;
           m.material.depthWrite = !isSoftOverlay;
+          m.mesh.renderOrder = 0;
         }
       }
 
       if (exhibit?.isDeepStructure) {
-        m.mesh.renderOrder = isSelected ? 5 : 1;
-        m.material.depthTest = !isSelected;
+        m.mesh.renderOrder = isSelected ? 999 : hasSelection ? 1 : 2;
+        m.material.depthTest = true;
       }
 
       if (exhibit) {
         const accent = new THREE.Color(exhibit.color);
         if (isSelected) {
+          // 聚光灯主角：使用 transparent:true + opacity:0.999 + renderOrder:999，
+          // 确保它永远渲染在半透明轮廓之上，色彩浓郁清晰、绝不被白雾蒙住
           m.material.emissive.copy(accent);
-          m.material.emissiveIntensity = exhibit.isDeepStructure ? 1.05 : 0.45;
-          m.material.color.copy(m.baseColor).lerp(accent, exhibit.isDeepStructure ? 0.45 : 0.28);
+          m.material.emissiveIntensity = exhibit.isDeepStructure ? 0.36 : 0.2;
+          m.material.color.copy(accent).lerp(new THREE.Color(0xf6efe0), exhibit.isDeepStructure ? 0.05 : 0.14);
+          m.material.transparent = true;
+          m.material.opacity = 0.999;
+          m.material.depthWrite = true;
+          m.mesh.renderOrder = 999;
+        } else if (hasSelection) {
+          m.material.emissive.setHex(0x2a2218);
+          m.material.emissiveIntensity = 0.02;
+          m.material.color.copy(m.baseColor).lerp(new THREE.Color(0xdccfb8), 0.62);
+          m.material.transparent = true;
+          m.material.opacity = 0.13;
+          m.material.depthWrite = false;
+          m.mesh.renderOrder = 1;
         } else if (isHovered) {
           m.material.emissive.copy(accent);
-          m.material.emissiveIntensity = exhibit.isDeepStructure ? 0.82 : 0.32;
-          m.material.color.copy(m.baseColor).lerp(accent, 0.18);
+          m.material.emissiveIntensity = exhibit.isDeepStructure ? 0.28 : 0.14;
+          m.material.color.copy(m.baseColor).lerp(accent, 0.2);
         } else {
           m.material.emissive.copy(m.baseEmissive);
           m.material.emissiveIntensity = m.baseEmissiveIntensity;
           m.material.color.copy(m.baseColor);
+          if (exhibit.isDeepStructure) {
+            m.material.transparent = false;
+            m.material.opacity = 1;
+            m.material.depthWrite = true;
+          }
         }
       }
     }
@@ -735,20 +790,20 @@ export class BrainScene {
       this.applyMaterialStates();
     }
 
-    // 轻微呼吸悬浮感，增添博物馆全息展品氛围
+    // 轻微呼吸悬浮感，增添博物馆展品氛围
     if (this.brainGroup) {
       this.brainGroup.position.y = Math.sin(elapsed * 0.7) * 0.025;
     }
     if (this.pedestalRing) {
       const mat = this.pedestalRing.material as THREE.MeshBasicMaterial;
-      mat.opacity = 0.18 + Math.sin(elapsed * 1.1) * 0.04;
+      mat.opacity = 0.34 + Math.sin(elapsed * 0.9) * 0.08;
     }
 
-    // 深层选中展品轻微脉动光晕
+    // 深层选中展品柔和脉动（复古手稿克制微光）
     if (this.selectedRegionId) {
       const exhibit = this.regionMap.get(this.selectedRegionId);
       if (exhibit?.isDeepStructure) {
-        const pulse = 0.86 + Math.sin(elapsed * 2.8) * 0.18;
+        const pulse = 0.34 + Math.sin(elapsed * 2.2) * 0.1;
         const list = this.regionMeshes.get(exhibit.id) ?? [];
         for (const m of list) {
           m.material.emissiveIntensity = pulse;

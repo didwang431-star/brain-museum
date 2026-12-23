@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "大脑奇闻与实验博物馆",
+    "title": "大脑奇闻录",
     "subtitle": "Museum of Brain Curiosities",
     "modelPath": "./models/brain.glb",
     "dracoPath": "./draco/",
@@ -36,17 +36,17 @@
       "caseName": "病人 H.M.（亨利·莫莱森）",
       "isDeepStructure": true,
       "recommendedCortexOpacity": 0.2,
-      "color": "#4ef2d2",
+      "color": "#166b57",
       "cameraOffset": [
-        2.3,
-        0.9,
-        2.2
+        2.7,
+        1.05,
+        2.7
       ],
       "meshNames": [
         "Hippocampus.l",
         "Hippocampus.r"
       ],
-      "tagline": "被“永远困在 1953 年”的记忆档案管理员——它不存旧记忆，却负责把“此刻”刻进未来。",
+      "tagline": "它并不贮藏往昔，却决定“此刻”能否穿过时间，成为记忆。",
       "timeline": [
         {
           "year": "1926",
@@ -69,25 +69,33 @@
           "event": "H.M. 逝世，他的大脑被捐献给科学界，制作成数千张数字化超薄切片供全球研究者查阅。"
         }
       ],
-      "experiment": "布伦达·米尔纳（Brenda Milner）与 H.M. 见面几十次，他每次都像初次相逢般礼貌握手。但当研究者让他在只看镜子倒影的条件下描摹五角星轮廓时，奇迹发生了：连续三天，H.M. 每次都发誓“我从没做过这个测试”，可他的手却越画越稳、失误率直线下降。这个实验一举撕开了人类记忆的真相——“记得一件事”（陈述性记忆）和“学会一项技能”（程序性记忆），竟然分别归大脑里不同的系统管。",
+      "experiment": "1953 年那场旨在止住癫痫的手术，无意间把亨利·莫莱森（H.M.）留在了永恒的“当下”。他依然保留着童年记忆，能正常推理、开玩笑，甚至可以在短暂交谈中记住一句话——只要注意力不被打断，一切仿佛完好无损。可一旦医生走出病房再推门进来，刚才所有的见面、对话与微笑，便像写在水面上的字迹一样无声消散。\n\n心理学研究者布伦达·米尔纳与他见了数十次面，每次都像初见般重新自我介绍。随后，她设计了经典的“镜像描星测试”：让 H.M. 隔着屏障、只凭镜子里的倒影沿五角星的双线轮廓描绘。连续三天，H.M. 每一次都诚恳地坚称自己从没做过这项测试，可他的手却越画越稳，线条出界越来越少。他本人毫不知情，身体却在暗中悄然“记住”了练习。\n\n这揭示出一个近乎温柔而残酷的裂隙：我们以为的“我记得”，其实是由两套互不相通的系统共同拼就——海马体负责把经历编织成可以讲述的人生故事，而基底节与小脑等古老通路，却默默记录着肌肉与习惯。如果一个人不断失去刚刚发生的一切，却仍能在不知不觉中学会新的技艺，那么“自我”究竟是脑海里连续的回忆，还是身体在时间中留下的刻痕？",
       "references": [
         {
           "title": "Loss of recent memory after bilateral hippocampal lesions",
           "authors": "William Beecher Scoville, Brenda Milner",
           "year": "1957",
-          "venue": "Journal of Neurology, Neurosurgery & Psychiatry",
-          "doi": "待核实",
-          "note": "正式上线前请到期刊官网或 PubMed 核实准确 DOI 与链接"
+          "venue": "Journal of Neurology, Neurosurgery & Psychiatry, 20(1), 11–21",
+          "doi": "10.1136/jnnp.20.1.11",
+          "url": "https://doi.org/10.1136/jnnp.20.1.11",
+          "note": "PMID: 13406589 · 病人 H.M. 的奠基性病例报告"
         },
         {
-          "title": "镜像描星与程序性记忆分离相关研究（Milner 1962 占位）",
-          "authors": "Brenda Milner",
-          "year": "1962",
-          "venue": "待补全原始出处",
-          "doi": "待核实",
-          "note": "占位条目，供后续策展时核对并替换"
+          "title": "What’s new with the amnesic patient H.M.?",
+          "authors": "Suzanne Corkin",
+          "year": "2002",
+          "venue": "Nature Reviews Neuroscience, 3(2), 153–160",
+          "doi": "10.1038/nrn726",
+          "url": "https://doi.org/10.1038/nrn726",
+          "note": "PMID: 11836523 · 追踪 H.M. 近半个世纪的权威综述"
         }
-      ]
+      ],
+      "pullOffset": [
+        0.58,
+        0.24,
+        0.72
+      ],
+      "splitBilateral": false
     },
     {
       "id": "frontal-lobe",
@@ -97,11 +105,11 @@
       "caseName": "菲尼亚斯·盖奇（Phineas Gage）",
       "isDeepStructure": false,
       "recommendedCortexOpacity": 0.9,
-      "color": "#ff9e64",
+      "color": "#b45a2b",
       "cameraOffset": [
-        2.2,
-        1.1,
-        3.2
+        2.6,
+        1.15,
+        3.6
       ],
       "meshNames": [
         "Opercular part of inferior frontal gyrus.l",
@@ -110,17 +118,13 @@
         "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
         "Paracentral gyrus and sulcus*.l",
         "Transverse frontopolar gyrus and sulcus*.l",
-        "Straight gyrus (Gyrus rectus).l",
         "Lat_Fis-ant-Vertical.l",
         "Inferior frontal sulcus.l",
         "Middle frontal gyrus.l",
-        "Orbital gyri.l",
         "Precentral gyrus.l",
         "Superior frontal gyrus.l",
         "Superior frontal sulcus.l",
         "Paracentral sulcus.l",
-        "Orbital sulci (H-shaped orbital sulci*).l",
-        "Orbital sulci (Lateral Orbital sulcus*).l",
         "Olfactory sulcus.l",
         "Precentral sulcus (inferior part)*.l",
         "Precentral sulcus (Superior part)*.l",
@@ -131,23 +135,19 @@
         "Orbital gyri (Frontomarginal gyrus and sulcus*).r",
         "Paracentral gyrus and sulcus*.r",
         "Transverse frontopolar gyrus and sulcus*.r",
-        "Straight gyrus (Gyrus rectus).r",
         "Lat_Fis-ant-Vertical.r",
         "Inferior frontal sulcus.r",
         "Middle frontal gyrus.r",
-        "Orbital gyri.r",
         "Precentral gyrus.r",
         "Superior frontal gyrus.r",
         "Superior frontal sulcus.r",
         "Paracentral sulcus.r",
-        "Orbital sulci (H-shaped orbital sulci*).r",
-        "Orbital sulci (Lateral Orbital sulcus*).r",
         "Olfactory sulcus.r",
         "Precentral sulcus (inferior part)*.r",
         "Precentral sulcus (Superior part)*.r",
         "Lat_Fis-ant-Horizont.r"
       ],
-      "tagline": "被一根 1.1 米铁棍改写性格的“理性刹车片”——原来“你是谁”，真的藏在眉骨后面。",
+      "tagline": "藏于眉骨之后的理性中枢——它衡量冲动、预演后果，也维系着“你是谁”的连续性。",
       "timeline": [
         {
           "year": "1848",
@@ -170,25 +170,33 @@
           "event": "现代研究者基于盖奇头骨重建 3D 弹道，再次聚焦于前额叶在情绪调节与社会决策中的关键作用。"
         }
       ],
-      "experiment": "盖奇的故事本身并不是人为设计的实验，却成为神经科学史上最著名的“自然实验”。医生和同事观察到：受伤前他沉稳可靠、精明自律，受伤后却频频爆粗、三分钟热度、难以权衡长期后果。这第一次以极其震撼的方式让科学界意识到，前额叶并不只是“管肌肉”或“凑脑容量”，它还是人类自控力、社会规范和人格连续性的核心枢纽。现代史学家也提醒：早期流传的“盖奇彻底沦为怪物”可能被后世夸大，他后来甚至能独立胜任复杂的马车夫工作，说明大脑仍有可塑性与恢复空间。",
+      "experiment": "1848 年 9 月 13 日，佛蒙特州卡文迪什的爆破工地上，一根重约 6 公斤、长约 1.1 米的铁捣棒被意外引燃的火药推射而出，从工头菲尼亚斯·盖奇的左颊斜穿而上，贯穿左前额叶，又从颅顶破空飞出，最后沾着血污落在数十米外。更令人难以置信的是，盖奇几分钟后便清醒过来，坐在牛车里自己走回旅店，甚至对医生约翰·哈洛打趣说“够你忙一阵了”。\n\n这场残酷的意外成了神经科学史上最震撼的“自然实验”。盖奇的语言、记忆与运动能力几乎完好无损，但在哈洛 1868 年的随访记录里，昔日那位谨慎勤勉、受人信赖的工头，逐渐变得情绪易怒、缺乏耐心、难以坚持任何长远计划。同事们留下一句著名的评价：“Gage was no longer Gage”——盖奇不再是那个盖奇。直到现代史学家重新考证才补上另一半真相：他晚年竟在智利胜任了需要高度专注与路线规划的长途马车夫，表明人脑在重创之下仍有惊人的代偿与重建余地。\n\n盖奇的头骨如今仍静静陈列在哈佛医学博物馆的玻璃柜里，仿佛一道沉默的哲学叩问：倘若一个人的灵魂并未离开肉体，只是几平方厘米的前额叶皮层被铁棒改写，他的节制、善意与诺言便随之偏移——那么我们平日里深信不疑的“品格”与“自由意志”，究竟有多少属于我们自己，又有多少只是眉骨后方精密回路的脆弱平衡？",
       "references": [
         {
-          "title": "Passage of an iron rod through the head",
+          "title": "Passage of an Iron Rod Through the Head",
           "authors": "John Martyn Harlow",
           "year": "1848",
-          "venue": "Boston Medical and Surgical Journal",
-          "doi": "待核实",
-          "note": "历史早期文献，后续可核对档案馆扫描件链接"
+          "venue": "Boston Medical and Surgical Journal（1999 年 J. Neuropsychiatry Clin. Neurosci. 重刊）",
+          "doi": "10.1176/jnp.11.2.281",
+          "url": "https://doi.org/10.1176/jnp.11.2.281",
+          "note": "PMID: 10334003 · 盖奇急性伤情与初愈记录"
         },
         {
-          "title": "Recovery from the passage of an iron bar through the head",
+          "title": "Recovery from the Passage of an Iron Bar through the Head",
           "authors": "John Martyn Harlow",
           "year": "1868",
-          "venue": "Publications of the Massachusetts Medical Society",
-          "doi": "待核实",
-          "note": "占位条目，请核实原始档案 URL 后补充"
+          "venue": "Publications of the Massachusetts Medical Society（NLM 数字化馆藏 1869 印本）",
+          "doi": "",
+          "url": "http://resource.nlm.nih.gov/66210360R",
+          "note": "美国国家医学图书馆（NLM）馆藏历史原件记录"
         }
-      ]
+      ],
+      "pullOffset": [
+        0,
+        0.14,
+        0.78
+      ],
+      "splitBilateral": false
     },
     {
       "id": "corpus-callosum",
@@ -198,16 +206,16 @@
       "caseName": "裂脑实验（Split-Brain Studies）",
       "isDeepStructure": true,
       "recommendedCortexOpacity": 0.18,
-      "color": "#a78bfa",
+      "color": "#6b3b6a",
       "cameraOffset": [
-        2.8,
-        1.35,
-        1.4
+        3,
+        1.65,
+        1.85
       ],
       "meshNames": [
         "Corpus callosum"
       ],
-      "tagline": "连接左右半脑的“跨海大桥”——一旦剪断它，一个脑袋里可能会住进两个互不知情的“我”。",
+      "tagline": "横跨左右半球的白质桥廊；当它被切断，同一具身体里便可能苏醒出彼此隔绝的两种意识。",
       "timeline": [
         {
           "year": "1940s",
@@ -226,25 +234,33 @@
           "event": "罗杰·斯佩里因揭示大脑两半球功能专门化而荣获诺贝尔生理学或医学奖。"
         }
       ],
-      "experiment": "研究者让裂脑受试者盯着屏幕正中，并在左侧视野（信息只送往右脑）闪现“雪景”，同时在右侧视野（只送往左脑）闪现“鸡爪”。随后让他们用左右手分别从一堆卡片里选出相关图片：控制右手的左脑选了“鸡”，控制左手的右脑选了“铁锹”（用于铲雪）。当研究者问“你为什么选铁锹”时，负责说话的左脑根本不知道右脑看见了雪景，但它丝毫没有承认“我不知道”，而是脱口而出：“哦，因为鸡舍需要用铁锹清理呀！”——这就是著名的“左脑解释器”现象：我们的大脑宁愿即兴编一个合理的故事，也不愿面对自我叙事的断裂。",
+      "experiment": "为了阻断席卷整个大脑的顽固性癫痫，医生有时不得不切断连接左右两半球的两亿余根神经纤维——胼胝体。术后走出手术室的“裂脑”病人，在日常生活里与常人几乎无异：他们会聊天、穿衣、微笑，看起来依然是一个统一的“我”。直到罗杰·斯佩里与迈克尔·加扎尼加将视觉信息严格隔离送入单侧半球，那层完整的假象才被悄然揭开。\n\n当受试者注视屏幕正中，左侧视野（信息只抵达右脑）闪过一片雪景，右侧视野（只抵达左脑）闪过一只鸡爪。随后他们分别用左右手选出相关卡片：由左脑主导的右手指向了“鸡”，由右脑主导的左手则坚定地挑出了“铁锹”。研究者追问为何选铁锹，负责言语的左脑根本无从得知右脑看见了大雪，却没有半秒迟疑，立刻从容答道：“当然是为了清理鸡舍呀。”加扎尼加将这套本能称为“左脑解释器”。\n\n这或许是现代脑科学最令人背脊发凉也最令人着迷的洞见：我们内心那个连贯、自信、言之凿凿的“叙述者”，未必真正掌管着全部事实；当统一被悄悄劈开，它宁愿在毫不知情中即兴编织一个逻辑自洽的故事，也要守住“我是一个完整的人”的错觉。若“我”并非不可分割的原子，而是一场左右半球彼此通信的合奏，那么你此刻深信的“本意”，是否也只是解释器刚为你写好的台词？",
       "references": [
         {
           "title": "Hemisphere deconnection and unity in conscious awareness",
           "authors": "Roger W. Sperry",
           "year": "1968",
-          "venue": "American Psychologist",
-          "doi": "待核实",
-          "note": "占位条目，请核实期刊官方页面或 DOI"
+          "venue": "American Psychologist, 23(10), 723–733",
+          "doi": "10.1037/h0026839",
+          "url": "https://doi.org/10.1037/h0026839",
+          "note": "PMID: 5682831 · 诺贝尔奖得主斯佩里裂脑研究经典论文"
         },
         {
           "title": "Forty-five years of split-brain research and still going strong",
           "authors": "Michael S. Gazzaniga",
           "year": "2005",
-          "venue": "Nature Reviews Neuroscience",
-          "doi": "待核实",
-          "note": "占位条目，请核实后再填入真实链接"
+          "venue": "Nature Reviews Neuroscience, 6(8), 653–659",
+          "doi": "10.1038/nrn1723",
+          "url": "https://doi.org/10.1038/nrn1723",
+          "note": "PMID: 16062172 · 加扎尼加回顾裂脑研究与“左脑解释器”"
         }
-      ]
+      ],
+      "pullOffset": [
+        0,
+        0.92,
+        0.08
+      ],
+      "splitBilateral": false
     },
     {
       "id": "temporal-lobe",
@@ -254,37 +270,33 @@
       "caseName": "潘菲尔德清醒开颅电极刺激",
       "isDeepStructure": false,
       "recommendedCortexOpacity": 0.9,
-      "color": "#5ec8ff",
+      "color": "#265d80",
       "cameraOffset": [
-        3.8,
-        0.45,
-        0.9
+        4.3,
+        0.65,
+        1.5
       ],
       "meshNames": [
         "Temporal pole.l",
         "Transverse temporal gyri.l",
         "Temporal plane.l",
         "Superior temporal gyrus (Lateral part).l",
-        "Lateral occipitotemporal gyrus.l",
         "Medial occipitotemporal gyrus (Parahippocampal*).l",
         "Inferior temporal sulcus.l",
         "Inferior temporal gyrus.l",
         "Middle temporal gyrus.l",
         "Superior temporal sulcus.l",
-        "Occipitotemporal sulcus (Lateral part*).l",
         "Temporal pole.r",
         "Transverse temporal gyri.r",
         "Temporal plane.r",
         "Superior temporal gyrus (Lateral part).r",
-        "Lateral occipitotemporal gyrus.r",
         "Medial occipitotemporal gyrus (Parahippocampal*).r",
         "Inferior temporal sulcus.r",
         "Inferior temporal gyrus.r",
         "Middle temporal gyrus.r",
-        "Superior temporal sulcus.r",
-        "Occipitotemporal sulcus (Lateral part*).r"
+        "Superior temporal sulcus.r"
       ],
-      "tagline": "被微弱电流轻轻一碰，就可能“重放一段童年音乐与气味”的时空录音带。",
+      "tagline": "微弱电流轻轻掠过皮层表面，便可唤醒沉睡多年的旋律、话语与往日气息。",
       "timeline": [
         {
           "year": "1934",
@@ -303,23 +315,326 @@
           "event": "潘菲尔德与佩罗系统整理了数百例颞叶刺激引起的“体验性反应”报告，引发全球对记忆与意识本质的争论。"
         }
       ],
-      "experiment": "手术台上，患者盖着消毒布、头皮做过局部麻醉但完全清醒，还能跟医生聊家常。潘菲尔德拿出一根细如探针的电极，在裸露的大脑皮层上轻轻一点，同时让护士在点位放上一枚编号纸片。点到运动区，手指会自己抽动；点到颞叶时，奇妙的事发生了：一位女患者突然惊呼“我听见母亲在厨房喊我的名字！”，另一位患者则仿佛瞬间闻到了久违的烤面包香。电流一移开，“电影”立刻停止；再点同一处，片段又重新响起。后来的神经科学指出，这些片段未必是“一帧不差的录像回放”，更像是被电极重新点燃的记忆碎片与梦境般的情境重构——但正是这支小小的电极，第一次让人类在活着的时候“听见”了大脑里的回声。",
+      "experiment": "二十世纪中叶，蒙特利尔的手术室里常出现令人屏息的一幕：患者头皮已做局麻，颅骨掀开，大脑毫无痛觉地裸露在无影灯下，而患者却完全清醒，能随时与神经外科医生怀尔德·潘菲尔德交谈。为了精准避开语言与运动中枢，潘菲尔德手持一根极其纤细的电极，以约三伏的微弱电流轻轻触碰皮层表面，护士则在每一个产生反应的位点放下一枚带编号的小纸片。\n\n当电极移至颞叶某些部位时，奇迹悄然降临。原本安静躺在手术台上的病人忽然睁大眼睛：“我听见母亲在厨房喊我！”有人仿佛重返童年客厅，清晰辨认出钢琴的每一个和弦与窗外车流；有人甚至说自己闻到了多年前的烟草与面包香。电极一撤离，整段“往事”便骤然中断；重新触碰同一处，熟悉的声音又再次浮现。现代研究提示，这些体验未必是逐帧保存的原盘录像，而更像被电流重新点燃的记忆碎片与梦境式重构。\n\n但那支细小的探针仍旧改写了人类对时间的想象：原来所谓“流逝的岁月”，并没有彻底化作尘埃，它们以电化学的潜流静静伏在颞叶的褶皱深处。当一段被遗忘几十年的午后阳光仅凭一毫安的电流便可重现眼前，我们究竟是在“回忆”过去，还是在大脑的剧场里一次又一次地“重新活过”它？",
       "references": [
         {
-          "title": "The cerebral cortex of man: A clinical study of localization of function",
-          "authors": "Wilder Penfield, Theodore Rasmussen",
-          "year": "1950",
-          "venue": "Macmillan（经典专著占位）",
-          "doi": "待核实",
-          "note": "专著条目，后续可补充 ISBN 或馆藏链接"
-        },
-        {
-          "title": "The brain’s record of auditory and visual experience",
+          "title": "The Brain’s Record of Auditory and Visual Experience: A Final Summary and Discussion",
           "authors": "Wilder Penfield, Phanor Perot",
           "year": "1963",
-          "venue": "Brain",
-          "doi": "待核实",
-          "note": "占位条目，请核实期刊页面与准确 DOI"
+          "venue": "Brain, 86(4), 595–696",
+          "doi": "10.1093/brain/86.4.595",
+          "url": "https://doi.org/10.1093/brain/86.4.595",
+          "note": "PMID: 14090522 · 数百例颞叶电极刺激体验反应的终极汇总"
+        },
+        {
+          "title": "The Cerebral Cortex of Man: A Clinical Study of Localization of Function",
+          "authors": "Wilder Penfield, Theodore Rasmussen",
+          "year": "1950",
+          "venue": "New York: Macmillan（经典专著参考条目）",
+          "doi": "",
+          "url": "https://en.wikipedia.org/wiki/Wilder_Penfield",
+          "note": "了解潘菲尔德生平、“蒙特利尔术式”与皮层小人图谱背景"
+        }
+      ],
+      "pullOffset": [
+        0.56,
+        -0.08,
+        0.1
+      ],
+      "splitBilateral": true
+    },
+    {
+      "id": "tpj",
+      "exhibitNo": "05",
+      "name": "颞顶联合区",
+      "englishName": "Temporoparietal Junction (TPJ)",
+      "caseName": "你身后站着一个“影子人”",
+      "isDeepStructure": false,
+      "recommendedCortexOpacity": 0.24,
+      "color": "#2e6e6e",
+      "cameraOffset": [
+        3.2,
+        1.35,
+        -2
+      ],
+      "meshNames": [
+        "Angular gyrus.l",
+        "Angular gyrus.r",
+        "Supramarginal gyrus.l",
+        "Supramarginal gyrus.r"
+      ],
+      "tagline": "把“自我”锚定于躯体之内的空间坐标；一旦失衡，虚空中便可能浮现一个贴身模仿的影子。",
+      "timeline": [
+        {
+          "year": "2002",
+          "event": "瑞士神经科学家奥拉夫·布兰克（Olaf Blanke）在术前电刺激中率先诱发经典的“灵魂出窍”体感。"
+        },
+        {
+          "year": "2006",
+          "event": "布兰克团队在一位癫痫女患者左侧颞顶联合区施加微弱电刺激时，反复触发了贴身模仿姿势的“影子人”幻觉。"
+        },
+        {
+          "year": "2014",
+          "event": "后续机器人触觉延迟实验证实，冲突的自我运动与体感信号也能让健康人产生“身后有人”的错觉。"
+        }
+      ],
+      "experiment": "在位于颞叶与顶叶交界的颞顶联合区（TPJ），大脑每秒钟都在做一件看似理所当然、实则极其精密的翻译：它把眼睛所见、皮肤所感、前庭的平衡与肌肉的姿态缝合在一起，给你一个毋庸置疑的前提——“我就在这具身体里”。2006 年，瑞士神经科学家奥拉夫·布兰克在给一位癫痫女患者进行术前电极定位时，偶然戳破了这个前提。\n\n每次微弱电流轻触她的左侧 TPJ，她都会骤然惊恐，坚称身后紧贴着一个看不见的“影子人”——她平躺着，影子人也默默平躺；她起身抱住双膝，那股无形的轮廓也立刻模仿她的姿势贴上来。八年后，布兰克团队甚至不用开颅，仅凭一套制造“动作—触觉微小延迟”的机器人装置，就让完全健康的受试者同样产生了“背后站着另一个人”的毛骨悚然体验。深夜走过空荡楼道时的那阵寒意，或许并非来自外界的幽灵，而只是大脑在整合“我”的信号时出现了一瞬间的错拍。\n\n这让人忍不住重新审视“存在感”本身：倘若只需几毫秒的体感延迟，大脑就会把自己的身体错认成身后的他者，那么“我”的边界从来不是一道刻在石头上的铁墙，而是神经系统在每一瞬精心维持的幻象与共识。",
+      "references": [
+        {
+          "title": "Induction of an illusory shadow person",
+          "authors": "Shahar Arzy, Margitta Seeck, Stephanie Ortigue, Laurent Spinelli, Olaf Blanke",
+          "year": "2006",
+          "venue": "Nature, 443, 287",
+          "doi": "10.1038/443287a",
+          "url": "https://doi.org/10.1038/443287a",
+          "note": "PMID: 16988702 · 电刺激左侧 TPJ 诱发“影子人”的著名报告"
+        },
+        {
+          "title": "Neurological and robot-controlled induction of an apparition",
+          "authors": "Olaf Blanke et al.",
+          "year": "2014",
+          "venue": "Current Biology, 24(22), 2681–2686",
+          "doi": "10.1016/j.cub.2014.09.049",
+          "url": "https://doi.org/10.1016/j.cub.2014.09.049",
+          "note": "利用感觉运动冲突在健康人身上复现“鬼影在场感”"
+        }
+      ]
+    },
+    {
+      "id": "ffa",
+      "exhibitNo": "06",
+      "name": "梭状回面孔区",
+      "englishName": "Fusiform Face Area (FFA)",
+      "caseName": "卡普格拉“替身综合征”",
+      "isDeepStructure": false,
+      "recommendedCortexOpacity": 0.22,
+      "color": "#943d3f",
+      "cameraOffset": [
+        2.5,
+        -2.1,
+        1.8
+      ],
+      "meshNames": [
+        "Lateral occipitotemporal gyrus.l",
+        "Lateral occipitotemporal gyrus.r",
+        "Occipitotemporal sulcus (Lateral part*).l",
+        "Occipitotemporal sulcus (Lateral part*).r"
+      ],
+      "tagline": "视觉准确辨认出至亲的面庞，情感却悄然失语——理智于是为这份陌生编织出“替身”的解释。",
+      "timeline": [
+        {
+          "year": "1923",
+          "event": "法国精神科医生约瑟夫·卡普格拉首次系统描述患者坚信至亲被“一模一样的冒牌货”掉包的病例。"
+        },
+        {
+          "year": "1990",
+          "event": "埃利斯与杨提出“逆向面孔失认”神经模型：面孔识别通路完好，但通往情绪中枢（杏仁核）的自主神经反应受损。"
+        },
+        {
+          "year": "1997",
+          "event": "南希·坎维舍等人用 fMRI 正式命名了位于颞叶底部梭状回的“面孔选择区”（FFA）。"
+        }
+      ],
+      "experiment": "1923 年，法国精神科医生约瑟夫·卡普格拉记录了一个令医学界震惊的病例：一位神志清晰、谈吐有条理的患者，无比笃定地坚称自己的丈夫与孩子已被外形一模一样的冒牌货替换。后来，这种怪异的症状被称为卡普格拉综合征，俗称“替身综合征”。它最毛骨悚然的地方并不在于患者“看不清”，恰恰相反，他们能准确指出至亲眉眼的每一处细节、记得对方所有的往事，却唯独坚信眼前人不是真的。\n\n现代认知神经科学给出了一把令人拍案的钥匙：颞叶底部的梭状回面孔区（FFA）负责冷冰冰地校验五官几何信息，而通往杏仁核与边缘系统的情感通路，则负责在看见爱人的一瞬点亮那股无名的暖意与熟悉感。当视觉识别完好无损、情感连线却悄然断裂，患者的理性便陷入了一道撕裂的深渊——“这张脸百分之百像我母亲，但我心中毫无波澜。”为了解释这股难以忍受的违和，大脑被迫给出了一个冷峻却“合乎逻辑”的推论：她只是长得像母亲的冒牌货。更戏剧性的是，许多患者在电话里听见母亲声音时能立刻恢复信任，因为听觉通向情感的桥梁并未断裂；可一旦挂断电话四目相对，怀疑又会卷土重来。\n\n这一病例像一面反光镜，照出了人类理性的温柔秘密：我们之所以认定眼前之人是真实的挚爱，从来不仅仅依靠像素级的五官核对，还依赖于那道说不清道不明的心跳回响。倘若没有情感作证，再完美的记忆与逻辑，也可能把至亲变成最陌生的伪造品。（本模型已从原颞叶中细化拆出外侧枕颞回/沟，与颞叶零重合。）",
+      "references": [
+        {
+          "title": "Accounting for delusional misidentifications",
+          "authors": "Hadyn D. Ellis, Andrew W. Young",
+          "year": "1990",
+          "venue": "British Journal of Psychiatry, 157(2), 239–248",
+          "doi": "10.1192/bjp.157.2.239",
+          "url": "https://doi.org/10.1192/bjp.157.2.239",
+          "note": "PMID: 2224375 · 提出“面孔识别与情感反应分离”经典模型"
+        },
+        {
+          "title": "Capgras delusion（含 Capgras & Reboul-Lachaux 1923 原始病例背景）",
+          "authors": "Joseph Capgras, Jean Reboul-Lachaux",
+          "year": "1923",
+          "venue": "Bulletin de la Société Clinique de Médecine Mentale（百科综述参考）",
+          "doi": "",
+          "url": "https://en.wikipedia.org/wiki/Capgras_delusion",
+          "note": "可查阅替身综合征的历史源流、临床案例与神经心理假说"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "exhibitNo": "07",
+      "name": "初级视皮层",
+      "englishName": "Primary Visual Cortex (V1)",
+      "caseName": "被关起来的“盲视驾驶员”",
+      "isDeepStructure": false,
+      "recommendedCortexOpacity": 0.24,
+      "color": "#9c6d1b",
+      "cameraOffset": [
+        1.9,
+        0.55,
+        -3.7
+      ],
+      "meshNames": [
+        "Calcarine sulcus.l",
+        "Calcarine sulcus.r",
+        "Occipital pole.l",
+        "Occipital pole.r",
+        "Cuneus.l",
+        "Cuneus.r",
+        "Lingual gyrus.l",
+        "Lingual gyrus.r"
+      ],
+      "tagline": "即便主观意识陷入绝对的黑暗，古老的皮层下通路仍可能在暗处无声指引你的脚步。",
+      "timeline": [
+        {
+          "year": "1917",
+          "event": "乔治·里多克记录到枕叶枪伤导致失明的士兵，在视野中仍能感知物体“在运动”却看不清形状。"
+        },
+        {
+          "year": "1974",
+          "event": "劳伦斯·韦斯克朗茨在病人 D.B. 身上正式提出并命名“盲视”（Blindsight）现象。"
+        },
+        {
+          "year": "2008",
+          "event": "经典的“障碍走廊实验”拍下惊人一幕：全皮层失明患者 TN 坚持自己全盲，却灵巧绕过了整条走廊的箱子和椅子。"
+        }
+      ],
+      "experiment": "如果大脑后方的初级视皮层（V1）遭受重创，当事人便会落入绝对而沉默的黑暗——没有光影，没有形状，没有色块。1974 年，劳伦斯·韦斯克朗茨在研究偏盲患者 D.B. 时，发现了一桩违背常识的怪事：当研究人员“强迫”他猜测黑暗视野里物体的位置与朝向时，他一边抱怨自己纯属瞎猜，一边却交出了远高于概率的正确率。2008 年的另一项经典实验更是留下了震撼影像：双侧 V1 完全受损的患者 TN 坚持自己伸手不见五指，却在无人搀扶的情况下，灵巧而从容地穿过一条摆满纸箱、椅子与三角锥的障碍走廊。\n\n谜底藏在进化的层叠里。人类的视觉并非只有通向意识剧场的这一条大道；光线在抵达视网膜后，仍有一支更古老的皮层下通路悄悄绕过 V1 与主观意识，直连负责空间定位、情绪警觉与肢体避障的深层核团。于是在某些瞬间，抛向面庞的球会让人本能抬手格挡，而“我”的意识却浑然不知自己为何抬起了手。\n\n“盲视”像一道静默的裂缝，动摇了我们对“看见”与“知道”的傲慢自信：原来在这个颅腔之内，并不只有意识这一位孤独的驾驶者。当你以为自己已陷入彻夜的黑暗，那套历经亿万年演化而来的无声系统，仍在黑暗深处替你凝望世界、避开礁石。",
+      "references": [
+        {
+          "title": "Visual capacity in the hemianopic field following a restricted occipital ablation",
+          "authors": "L. Weiskrantz, E. K. Warrington, M. D. Sanders, J. Marshall",
+          "year": "1974",
+          "venue": "Brain, 97(4), 709–728",
+          "doi": "10.1093/brain/97.1.709",
+          "url": "https://doi.org/10.1093/brain/97.1.709",
+          "note": "PMID: 4434190 · 首次系统建立“盲视”现象的经典论文"
+        },
+        {
+          "title": "Intact navigation skills after bilateral loss of striate cortex",
+          "authors": "Beatrice de Gelder, Marco Tamietto, Geert van Boxtel et al.",
+          "year": "2008",
+          "venue": "Current Biology, 18(24), R1128–R1129",
+          "doi": "10.1016/j.cub.2008.11.002",
+          "url": "https://doi.org/10.1016/j.cub.2008.11.002",
+          "note": "PMID: 19108766 · 患者 TN 盲穿障碍走廊的著名案例报告"
+        }
+      ]
+    },
+    {
+      "id": "pons",
+      "exhibitNo": "08",
+      "name": "脑桥",
+      "englishName": "Pons",
+      "caseName": "闭锁综合征（Locked-in Syndrome）",
+      "isDeepStructure": true,
+      "recommendedCortexOpacity": 0.16,
+      "color": "#4a6337",
+      "cameraOffset": [
+        2.2,
+        -1.2,
+        2.4
+      ],
+      "meshNames": [
+        "Pons.l",
+        "Pons.r"
+      ],
+      "tagline": "当这一束脑干要道陷入沉默，清醒的灵魂便被封存于静止的躯壳之中，宛如深海里的潜水钟。",
+      "timeline": [
+        {
+          "year": "1966",
+          "event": "神经学家弗雷德·普卢姆与杰罗姆·波斯纳正式提出“闭锁综合征”（Locked-in Syndrome）这一医学名称。"
+        },
+        {
+          "year": "1995",
+          "event": "法国杂志《ELLE》主编让-多米尼克·鲍比因脑干中风陷入闭锁状态，仅能控制左眼眨动。"
+        },
+        {
+          "year": "1997",
+          "event": "鲍比靠着左眼眨动约 20 万次，一字一字母“拼”出自传《潜水钟与蝴蝶》，成为神经科学史最震撼的人类证言。"
+        }
+      ],
+      "experiment": "大脑发出的一切动作指令，在奔赴四肢与声带之前，都必须穿过脑干中段那一小块看似不起眼的鼓起——脑桥。1966 年，神经学家弗雷德·普卢姆与杰罗姆·波斯纳为脑桥腹侧严重受损的患者命名了一种极具生理恐怖感的境况：闭锁综合征（Locked-in Syndrome）。中风或病变切断了向下传输的运动缆线，患者因此四肢全瘫、无法吞咽发声，甚至要依赖呼吸机维持喘息；然而，位置更高的感知与意识中枢却依然完好无损。\n\n在旁人眼中，他们仿佛陷入了永恒昏迷；可在这具沉默的躯壳内部，每一丝疼痛、每一声轻叹、窗外季节的流转与亲人在床边的低语，都清清楚楚、毫无折扣地抵达意识。1995 年，《ELLE》杂志主编让-多米尼克·鲍比因脑干中风跌入这样的深渊，全身唯独左眼睑仍能听从指令。凭借助手一遍遍按频率念出字母表，鲍比用约二十万次缓慢而坚定的眨眼，逐字“敲”出了自传《潜水钟与蝴蝶》，并在书出版两天后安然离世。\n\n他以沉重的潜水钟比喻自己再也无法移动的肉身，又以自由振翅的蝴蝶比喻依然能穿越时空与记忆的心灵。这个病例把古老的身心难题推到了令人肃然的极限：当世界彻底失去来自你身体的回音，他者凭什么判定那具静默的躯体里已无人居住？而只要还剩下一只可以眨动的眼皮，被“活埋”的思想便仍能推开重门，向整个宇宙宣告：“我还在。”",
+      "references": [
+        {
+          "title": "Locked-in syndrome（含 Plum & Posner 1966 原始定义背景）",
+          "authors": "Fred Plum, Jerome B. Posner",
+          "year": "1966",
+          "venue": "The Diagnosis of Stupor and Coma（维基百科医学综述链接）",
+          "doi": "",
+          "url": "https://en.wikipedia.org/wiki/Locked-in_syndrome",
+          "note": "可查阅闭锁综合征的临床分型、神经通路机制与历史文献"
+        },
+        {
+          "title": "Le Scaphandre et le Papillon（《潜水钟与蝴蝶》）",
+          "authors": "Jean-Dominique Bauby",
+          "year": "1997",
+          "venue": "Éditions Robert Laffont（作品与生平条目）",
+          "doi": "",
+          "url": "https://en.wikipedia.org/wiki/The_Diving_Bell_and_the_Butterfly",
+          "note": "了解鲍比以左眼眨动二十万次完成自传的真实经过"
+        }
+      ]
+    },
+    {
+      "id": "vmpfc-insula",
+      "exhibitNo": "09",
+      "name": "腹内侧前额叶与岛叶",
+      "englishName": "vmPFC & Insula",
+      "caseName": "科塔尔“行尸综合征”",
+      "isDeepStructure": true,
+      "recommendedCortexOpacity": 0.18,
+      "color": "#733a56",
+      "cameraOffset": [
+        3.2,
+        -0.8,
+        2.2
+      ],
+      "meshNames": [
+        "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+        "Insula (Subcentral gyrus and ant. and post. sulci*).r",
+        "Circular sulcus of insula.l",
+        "Circular sulcus of insula.r",
+        "Straight gyrus (Gyrus rectus).l",
+        "Straight gyrus (Gyrus rectus).r",
+        "Orbital gyri.l",
+        "Orbital gyri.r",
+        "Orbital sulci (H-shaped orbital sulci*).l",
+        "Orbital sulci (H-shaped orbital sulci*).r",
+        "Orbital sulci (Lateral Orbital sulcus*).l",
+        "Orbital sulci (Lateral Orbital sulcus*).r"
+      ],
+      "tagline": "当内脏感知与现实检验同时偏离航道，清醒的理智甚至会平静地宣告：“我已经死了。”",
+      "timeline": [
+        {
+          "year": "1880",
+          "event": "法国神经科医生儒勒·科塔尔在演讲中首次描述“否定妄想”（后称科塔尔综合征 / 行尸综合征）。"
+        },
+        {
+          "year": "1996",
+          "event": "杨与利夫黑德提出双因素解释框架：异常的内感受缺失与受损的现实检验机制叠加，促成“自己已死”的信念。"
+        },
+        {
+          "year": "2010s",
+          "event": "现代脑影像研究在部分典型病例中观察到岛叶与前额叶内侧-眶额网络的显著代谢与功能异常。"
+        }
+      ],
+      "experiment": "藏在大脑外侧裂深处的岛叶，时刻安静地聆听着心跳的节律、胃部的温热与肺腑的起伏，是“我仍活着”的体感底噪；而额叶底部内侧（腹内侧前额叶与眶额叶）则像一位冷静的法官，负责衡量这些感觉与现实世界是否相符。1880 年，法国医生儒勒·科塔尔在巴黎首次描述了一位名叫“X 小姐”的病患：她既不歇斯底里，也未失去语言逻辑，却异常笃定地宣告自己没有大脑、没有神经、没有内脏与血液，只是行将腐朽的一具空壳。\n\n这就是如哥特小说般诡秘的科塔尔综合征，俗称“行尸综合征”。当代神经精神病学家提出了一个与替身综合征遥相呼应的解释：当内感受信号严重钝化乃至失真，一个人突然感受不到自己活着应有的生理温度与情感波动；倘若负责现实检验的前额叶网络同时失衡，大脑便会以一种残酷却自洽的方式，把“感觉不到活着”翻译成“我已经死了”。有的患者甚至因此停止进食——因为他们由衷觉得，尸体不需要面包。\n\n若说笛卡尔曾写下“我思故我在”，科塔尔综合征却以令人颤栗的反证提醒我们：单靠清醒的思考，竟不足以担保一个人相信自己活着。我们对“存在”最深沉的确信，原来并非写在逻辑的公理里，而是藏在每次心跳回响、每口温热呼吸，与前额叶默默点头说“是的，这是真的”的微妙默契之中。（本模型已将岛叶与额叶底部的直回/眶额回独立拆分出来，与前额叶盖奇展品零重合。）",
+      "references": [
+        {
+          "title": "Cotard’s syndrome: a review",
+          "authors": "Hans Debruyne, Michael Portzky, Frédérique Van den Eynde, Kurt Audenaert",
+          "year": "2009",
+          "venue": "Current Psychiatry Reports, 11(3), 197–202",
+          "doi": "10.1007/s11920-009-0031-z",
+          "url": "https://doi.org/10.1007/s11920-009-0031-z",
+          "note": "系统梳理科塔尔综合征的临床特征、神经机制与治疗综述"
+        },
+        {
+          "title": "Cotard’s syndrome（含 Jules Cotard 1880 及 Young & Leafhead 1996 案例背景）",
+          "authors": "Jules Cotard; Andrew W. Young & Kate M. Leafhead",
+          "year": "1880 / 1996",
+          "venue": "Annales Médico-Psychologiques / Method in Madness（百科综述链接）",
+          "doi": "",
+          "url": "https://en.wikipedia.org/wiki/Cotard%27s_syndrome",
+          "note": "可进一步了解“X 小姐”原始记载与现代双因素认知模型"
         }
       ]
     }

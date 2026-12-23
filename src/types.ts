@@ -23,6 +23,10 @@ export interface RegionExhibit {
   recommendedCortexOpacity: number;
   color: string;
   cameraOffset: [number, number, number];
+  /** 选中后从大脑剥离弹出的世界空间位移向量 */
+  pullOffset?: [number, number, number];
+  /** 左右对称结构是否向两侧分开弹出（如颞叶） */
+  splitBilateral?: boolean;
   meshNames: string[];
   tagline: string;
   timeline: TimelineItem[];
