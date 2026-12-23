@@ -1,0 +1,21 @@
+{
+  "name": "brain-curiosities-museum",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "export-meshes": "node scripts/export-meshes.mjs",
+    "copy-draco": "node scripts/copy-draco.mjs"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

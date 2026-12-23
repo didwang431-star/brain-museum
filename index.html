@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大脑奇闻与实验博物馆 | Museum of Brain Curiosities</title>
+    <meta
+      name="description"
+      content="一个纯静态交互式 3D 神经科学奇闻博物馆，探索海马体、前额叶、胼胝体与颞叶背后的经典医学病例与实验。"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Three.js 画布容器 -->
+      <div id="canvas-container" aria-label="交互式 3D 大脑模型"></div>
+
+      <!-- 顶部博物馆标题栏 -->
+      <header class="museum-header">
+        <div class="brand">
+          <span class="brand-badge">EXHIBIT 01–04</span>
+          <h1 class="brand-title">大脑奇闻与实验博物馆</h1>
+          <p class="brand-subtitle">Museum of Brain Curiosities · 交互式 3D 解剖展厅</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-reset" class="hud-btn" type="button" title="重置视角 (R)">
+            重置全景
+          </button>
+          <button id="btn-dev" class="hud-btn hud-btn-ghost" type="button" title="查看并导出 3D 模型真实子网格列表">
+            网格名单
+          </button>
+        </div>
+      </header>
+
+      <!-- 左侧展品导航 & 透明度滑块 -->
+      <aside class="control-dock" aria-label="展品与视图控制">
+        <section class="dock-section">
+          <div class="dock-label-row">
+            <span class="dock-label">常设展品</span>
+            <span class="dock-hint">点击飞近查看</span>
+          </div>
+          <nav id="region-nav" class="region-nav" aria-label="脑区展品列表"></nav>
+        </section>
+
+        <section class="dock-section dock-slider-section">
+          <div class="dock-label-row">
+            <label for="cortex-opacity" class="dock-label">外层皮层透明度</label>
+            <span id="cortex-opacity-value" class="opacity-value">85%</span>
+          </div>
+          <input
+            id="cortex-opacity"
+            class="opacity-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="85"
+            step="1"
+          />
+          <p id="passthrough-hint" class="dock-micro-hint">
+            拖动至 50% 以下可穿透外层，直接点击海马体与胼胝体等深层结构
+          </p>
+        </section>
+      </aside>
+
+      <!-- 悬停提示标签 -->
+      <div id="hover-tooltip" class="hover-tooltip hidden" role="tooltip"></div>
+
+      <!-- 右侧展品阅读卡 -->
+      <aside id="reading-card" class="reading-card hidden" aria-live="polite">
+        <button id="btn-close-card" class="card-close" type="button" aria-label="关闭展品卡片">×</button>
+        <div id="reading-card-content"></div>
+      </aside>
+
+      <!-- 开发辅助面板：查看/导出模型子网格名单 -->
+      <div id="dev-modal" class="dev-modal hidden" role="dialog" aria-labelledby="dev-modal-title">
+        <div class="dev-modal-panel">
+          <div class="dev-modal-header">
+            <div>
+              <h2 id="dev-modal-title">模型子网格（Mesh）名单</h2>
+              <p id="dev-modal-summary" class="dev-modal-summary"></p>
+            </div>
+            <div class="dev-modal-actions">
+              <button id="btn-export-json" class="hud-btn" type="button">导出 JSON</button>
+              <button id="btn-close-dev" class="card-close" type="button" aria-label="关闭面板">×</button>
+            </div>
+          </div>
+          <input
+            id="dev-mesh-filter"
+            class="dev-search"
+            type="search"
+            placeholder="搜索子网格名称或解剖标签（如 hippocampus / frontal / callosum / temporal）"
+          />
+          <div id="dev-mesh-list" class="dev-mesh-list"></div>
+        </div>
+      </div>
+
+      <!-- 加载状态遮罩 -->
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p id="loading-text" class="loading-text">正在加载仿真 3D 解剖脑模型…</p>
+        <p id="loading-subtext" class="loading-subtext">Draco 解码器已本地内置，首次解压约需 1–3 秒</p>
+      </div>
+
+      <!-- 左下角操作提示 -->
+      <div class="controls-hint">
+        左键拖拽旋转 · 滚轮缩放 · 右键平移 · 点击脑区飞近 · <kbd>Esc</kbd> 关闭卡片 · <kbd>R</kbd> 重置
+      </div>
+
+      <!-- 右下角开源模型署名（CC BY-SA 4.0） -->
+      <footer class="attribution">
+        3D 脑模型来源：
+        <a href="https://github.com/itayinbarr/brainproject" target="_blank" rel="noopener noreferrer">itayinbarr/brainproject</a>
+        （基于 Z-Anatomy 与 BodyParts3D/DBCLS），采用
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+        协议发布
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

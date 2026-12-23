@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output (auto-built by GitHub Actions on deploy)
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor / env files
+.env
+.env.*
+.vscode/
+.idea/

@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "title": "大脑奇闻与实验博物馆",
+    "subtitle": "Museum of Brain Curiosities",
+    "modelPath": "./models/brain.glb",
+    "dracoPath": "./draco/",
+    "attribution": {
+      "project": "itayinbarr/brainproject",
+      "projectUrl": "https://github.com/itayinbarr/brainproject",
+      "sources": "Z-Anatomy & BodyParts3D/DBCLS",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "outerCortexRegions": [
+    "Frontal lobe",
+    "Parietal lobe",
+    "Occipital lobe",
+    "Temporal lobe",
+    "Insula"
+  ],
+  "secondaryCategories": [
+    "arteries",
+    "veins_sinuses",
+    "meninges_dura",
+    "cranial_nerves",
+    "tracts",
+    "ventricles"
+  ],
+  "regions": [
+    {
+      "id": "hippocampus",
+      "exhibitNo": "01",
+      "name": "海马体",
+      "englishName": "Hippocampus",
+      "caseName": "病人 H.M.（亨利·莫莱森）",
+      "isDeepStructure": true,
+      "recommendedCortexOpacity": 0.2,
+      "color": "#4ef2d2",
+      "cameraOffset": [
+        2.3,
+        0.9,
+        2.2
+      ],
+      "meshNames": [
+        "Hippocampus.l",
+        "Hippocampus.r"
+      ],
+      "tagline": "被“永远困在 1953 年”的记忆档案管理员——它不存旧记忆，却负责把“此刻”刻进未来。",
+      "timeline": [
+        {
+          "year": "1926",
+          "event": "亨利·莫莱森（H.M.）出生，童年头部受伤后发展出难以控制的严重癫痫。"
+        },
+        {
+          "year": "1953",
+          "event": "神经外科医生威廉·斯科维尔切除了他双侧颞叶内侧的大部分结构（含双侧海马体），癫痫得到缓解，但意外引发严重顺行性遗忘症。"
+        },
+        {
+          "year": "1957",
+          "event": "布伦达·米尔纳发表里程碑式病例研究，首次证明长期陈述性记忆的固化离不开海马体。"
+        },
+        {
+          "year": "1962",
+          "event": "著名的“镜像描星实验”证实：H.M. 虽记不住自己做过练习，动作技能却一天比一天熟练，记忆系统并非铁板一块。"
+        },
+        {
+          "year": "2008",
+          "event": "H.M. 逝世，他的大脑被捐献给科学界，制作成数千张数字化超薄切片供全球研究者查阅。"
+        }
+      ],
+      "experiment": "布伦达·米尔纳（Brenda Milner）与 H.M. 见面几十次，他每次都像初次相逢般礼貌握手。但当研究者让他在只看镜子倒影的条件下描摹五角星轮廓时，奇迹发生了：连续三天，H.M. 每次都发誓“我从没做过这个测试”，可他的手却越画越稳、失误率直线下降。这个实验一举撕开了人类记忆的真相——“记得一件事”（陈述性记忆）和“学会一项技能”（程序性记忆），竟然分别归大脑里不同的系统管。",
+      "references": [
+        {
+          "title": "Loss of recent memory after bilateral hippocampal lesions",
+          "authors": "William Beecher Scoville, Brenda Milner",
+          "year": "1957",
+          "venue": "Journal of Neurology, Neurosurgery & Psychiatry",
+          "doi": "待核实",
+          "note": "正式上线前请到期刊官网或 PubMed 核实准确 DOI 与链接"
+        },
+        {
+          "title": "镜像描星与程序性记忆分离相关研究（Milner 1962 占位）",
+          "authors": "Brenda Milner",
+          "year": "1962",
+          "venue": "待补全原始出处",
+          "doi": "待核实",
+          "note": "占位条目，供后续策展时核对并替换"
+        }
+      ]
+    },
+    {
+      "id": "frontal-lobe",
+      "exhibitNo": "02",
+      "name": "前额叶",
+      "englishName": "Frontal Lobe / Prefrontal Cortex",
+      "caseName": "菲尼亚斯·盖奇（Phineas Gage）",
+      "isDeepStructure": false,
+      "recommendedCortexOpacity": 0.9,
+      "color": "#ff9e64",
+      "cameraOffset": [
+        2.2,
+        1.1,
+        3.2
+      ],
+      "meshNames": [
+        "Opercular part of inferior frontal gyrus.l",
+        "Orbital part of  inferior frontal gyrus.l",
+        "Triangular part of inferior frontal gyrus.l",
+        "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+        "Paracentral gyrus and sulcus*.l",
+        "Transverse frontopolar gyrus and sulcus*.l",
+        "Straight gyrus (Gyrus rectus).l",
+        "Lat_Fis-ant-Vertical.l",
+        "Inferior frontal sulcus.l",
+        "Middle frontal gyrus.l",
+        "Orbital gyri.l",
+        "Precentral gyrus.l",
+        "Superior frontal gyrus.l",
+        "Superior frontal sulcus.l",
+        "Paracentral sulcus.l",
+        "Orbital sulci (H-shaped orbital sulci*).l",
+        "Orbital sulci (Lateral Orbital sulcus*).l",
+        "Olfactory sulcus.l",
+        "Precentral sulcus (inferior part)*.l",
+        "Precentral sulcus (Superior part)*.l",
+        "Lat_Fis-ant-Horizont.l",
+        "Opercular part of inferior frontal gyrus.r",
+        "Orbital part of  inferior frontal gyrus.r",
+        "Triangular part of inferior frontal gyrus.r",
+        "Orbital gyri (Frontomarginal gyrus and sulcus*).r",
+        "Paracentral gyrus and sulcus*.r",
+        "Transverse frontopolar gyrus and sulcus*.r",
+        "Straight gyrus (Gyrus rectus).r",
+        "Lat_Fis-ant-Vertical.r",
+        "Inferior frontal sulcus.r",
+        "Middle frontal gyrus.r",
+        "Orbital gyri.r",
+        "Precentral gyrus.r",
+        "Superior frontal gyrus.r",
+        "Superior frontal sulcus.r",
+        "Paracentral sulcus.r",
+        "Orbital sulci (H-shaped orbital sulci*).r",
+        "Orbital sulci (Lateral Orbital sulcus*).r",
+        "Olfactory sulcus.r",
+        "Precentral sulcus (inferior part)*.r",
+        "Precentral sulcus (Superior part)*.r",
+        "Lat_Fis-ant-Horizont.r"
+      ],
+      "tagline": "被一根 1.1 米铁棍改写性格的“理性刹车片”——原来“你是谁”，真的藏在眉骨后面。",
+      "timeline": [
+        {
+          "year": "1848",
+          "event": "25 岁的铁路工头菲尼亚斯·盖奇在佛蒙特州爆破作业时发生意外，一根长约 1.1 米的铁捣棒从左脸颊穿入、穿过左前额叶后从头顶飞出。"
+        },
+        {
+          "year": "1848",
+          "event": "惊人的是他当场保持清醒并能说话行走；医生约翰·马丁·哈洛成功救活了他，尽管感染让他一度徘徊在生死边缘。"
+        },
+        {
+          "year": "1860",
+          "event": "盖奇在南美担任多年马车夫后因癫痫并发症去世（仅 36 岁），其头骨与铁棍后来被哈佛医学博物馆收藏。"
+        },
+        {
+          "year": "1868",
+          "event": "哈洛医生发表详细随访报告，指出盖奇身体虽复原，但性格变得冲动、难以制定计划——“Gage was no longer Gage”。"
+        },
+        {
+          "year": "1994",
+          "event": "现代研究者基于盖奇头骨重建 3D 弹道，再次聚焦于前额叶在情绪调节与社会决策中的关键作用。"
+        }
+      ],
+      "experiment": "盖奇的故事本身并不是人为设计的实验，却成为神经科学史上最著名的“自然实验”。医生和同事观察到：受伤前他沉稳可靠、精明自律，受伤后却频频爆粗、三分钟热度、难以权衡长期后果。这第一次以极其震撼的方式让科学界意识到，前额叶并不只是“管肌肉”或“凑脑容量”，它还是人类自控力、社会规范和人格连续性的核心枢纽。现代史学家也提醒：早期流传的“盖奇彻底沦为怪物”可能被后世夸大，他后来甚至能独立胜任复杂的马车夫工作，说明大脑仍有可塑性与恢复空间。",
+      "references": [
+        {
+          "title": "Passage of an iron rod through the head",
+          "authors": "John Martyn Harlow",
+          "year": "1848",
+          "venue": "Boston Medical and Surgical Journal",
+          "doi": "待核实",
+          "note": "历史早期文献，后续可核对档案馆扫描件链接"
+        },
+        {
+          "title": "Recovery from the passage of an iron bar through the head",
+          "authors": "John Martyn Harlow",
+          "year": "1868",
+          "venue": "Publications of the Massachusetts Medical Society",
+          "doi": "待核实",
+          "note": "占位条目，请核实原始档案 URL 后补充"
+        }
+      ]
+    },
+    {
+      "id": "corpus-callosum",
+      "exhibitNo": "03",
+      "name": "胼胝体",
+      "englishName": "Corpus Callosum",
+      "caseName": "裂脑实验（Split-Brain Studies）",
+      "isDeepStructure": true,
+      "recommendedCortexOpacity": 0.18,
+      "color": "#a78bfa",
+      "cameraOffset": [
+        2.8,
+        1.35,
+        1.4
+      ],
+      "meshNames": [
+        "Corpus callosum"
+      ],
+      "tagline": "连接左右半脑的“跨海大桥”——一旦剪断它，一个脑袋里可能会住进两个互不知情的“我”。",
+      "timeline": [
+        {
+          "year": "1940s",
+          "event": "为控制药物无效的顽固性癫痫，神经外科医生开始尝试切断连接左右半脑的胼胝体（胼胝体切开术）。"
+        },
+        {
+          "year": "1950s",
+          "event": "罗杰·斯佩里在动物实验中率先发现：切断胼胝体后，左右半球可以各自独立学习并记住不同信息。"
+        },
+        {
+          "year": "1960s",
+          "event": "斯佩里与迈克尔·加扎尼加开始系统测试人类“裂脑”病人，揭示了言语优势半球与左右视野分工的惊人现象。"
+        },
+        {
+          "year": "1981",
+          "event": "罗杰·斯佩里因揭示大脑两半球功能专门化而荣获诺贝尔生理学或医学奖。"
+        }
+      ],
+      "experiment": "研究者让裂脑受试者盯着屏幕正中，并在左侧视野（信息只送往右脑）闪现“雪景”，同时在右侧视野（只送往左脑）闪现“鸡爪”。随后让他们用左右手分别从一堆卡片里选出相关图片：控制右手的左脑选了“鸡”，控制左手的右脑选了“铁锹”（用于铲雪）。当研究者问“你为什么选铁锹”时，负责说话的左脑根本不知道右脑看见了雪景，但它丝毫没有承认“我不知道”，而是脱口而出：“哦，因为鸡舍需要用铁锹清理呀！”——这就是著名的“左脑解释器”现象：我们的大脑宁愿即兴编一个合理的故事，也不愿面对自我叙事的断裂。",
+      "references": [
+        {
+          "title": "Hemisphere deconnection and unity in conscious awareness",
+          "authors": "Roger W. Sperry",
+          "year": "1968",
+          "venue": "American Psychologist",
+          "doi": "待核实",
+          "note": "占位条目，请核实期刊官方页面或 DOI"
+        },
+        {
+          "title": "Forty-five years of split-brain research and still going strong",
+          "authors": "Michael S. Gazzaniga",
+          "year": "2005",
+          "venue": "Nature Reviews Neuroscience",
+          "doi": "待核实",
+          "note": "占位条目，请核实后再填入真实链接"
+        }
+      ]
+    },
+    {
+      "id": "temporal-lobe",
+      "exhibitNo": "04",
+      "name": "颞叶",
+      "englishName": "Temporal Lobe",
+      "caseName": "潘菲尔德清醒开颅电极刺激",
+      "isDeepStructure": false,
+      "recommendedCortexOpacity": 0.9,
+      "color": "#5ec8ff",
+      "cameraOffset": [
+        3.8,
+        0.45,
+        0.9
+      ],
+      "meshNames": [
+        "Temporal pole.l",
+        "Transverse temporal gyri.l",
+        "Temporal plane.l",
+        "Superior temporal gyrus (Lateral part).l",
+        "Lateral occipitotemporal gyrus.l",
+        "Medial occipitotemporal gyrus (Parahippocampal*).l",
+        "Inferior temporal sulcus.l",
+        "Inferior temporal gyrus.l",
+        "Middle temporal gyrus.l",
+        "Superior temporal sulcus.l",
+        "Occipitotemporal sulcus (Lateral part*).l",
+        "Temporal pole.r",
+        "Transverse temporal gyri.r",
+        "Temporal plane.r",
+        "Superior temporal gyrus (Lateral part).r",
+        "Lateral occipitotemporal gyrus.r",
+        "Medial occipitotemporal gyrus (Parahippocampal*).r",
+        "Inferior temporal sulcus.r",
+        "Inferior temporal gyrus.r",
+        "Middle temporal gyrus.r",
+        "Superior temporal sulcus.r",
+        "Occipitotemporal sulcus (Lateral part*).r"
+      ],
+      "tagline": "被微弱电流轻轻一碰，就可能“重放一段童年音乐与气味”的时空录音带。",
+      "timeline": [
+        {
+          "year": "1934",
+          "event": "怀尔德·潘菲尔德创建蒙特利尔神经研究所，发展出后来著名的“蒙特利尔术式”：局麻下让患者保持清醒进行开颅手术。"
+        },
+        {
+          "year": "1930s–1950s",
+          "event": "为避免误切语言区和运动区，潘菲尔德用微弱电极轻触大脑皮层，并实时询问清醒患者的感受，绘制出经典的“皮层小人”地图。"
+        },
+        {
+          "year": "1950s",
+          "event": "当电极意外触碰颞叶某些部位时，患者突然报告听见清晰的管弦乐、童年对话，甚至仿佛重新置身多年前的街头。"
+        },
+        {
+          "year": "1963",
+          "event": "潘菲尔德与佩罗系统整理了数百例颞叶刺激引起的“体验性反应”报告，引发全球对记忆与意识本质的争论。"
+        }
+      ],
+      "experiment": "手术台上，患者盖着消毒布、头皮做过局部麻醉但完全清醒，还能跟医生聊家常。潘菲尔德拿出一根细如探针的电极，在裸露的大脑皮层上轻轻一点，同时让护士在点位放上一枚编号纸片。点到运动区，手指会自己抽动；点到颞叶时，奇妙的事发生了：一位女患者突然惊呼“我听见母亲在厨房喊我的名字！”，另一位患者则仿佛瞬间闻到了久违的烤面包香。电流一移开，“电影”立刻停止；再点同一处，片段又重新响起。后来的神经科学指出，这些片段未必是“一帧不差的录像回放”，更像是被电极重新点燃的记忆碎片与梦境般的情境重构——但正是这支小小的电极，第一次让人类在活着的时候“听见”了大脑里的回声。",
+      "references": [
+        {
+          "title": "The cerebral cortex of man: A clinical study of localization of function",
+          "authors": "Wilder Penfield, Theodore Rasmussen",
+          "year": "1950",
+          "venue": "Macmillan（经典专著占位）",
+          "doi": "待核实",
+          "note": "专著条目，后续可补充 ISBN 或馆藏链接"
+        },
+        {
+          "title": "The brain’s record of auditory and visual experience",
+          "authors": "Wilder Penfield, Phanor Perot",
+          "year": "1963",
+          "venue": "Brain",
+          "doi": "待核实",
+          "note": "占位条目，请核实期刊页面与准确 DOI"
+        }
+      ]
+    }
+  ]
+}
