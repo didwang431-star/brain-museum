@@ -92,7 +92,7 @@ export class BrainScene {
     }
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0xede4d0, 0.042);
+    this.scene.fog = new THREE.FogExp2(0xb39870, 0.038);
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
@@ -129,37 +129,37 @@ export class BrainScene {
   }
 
   private setupLighting(): void {
-    // 复古博物志柔和书房天光：暖象牙顶光 + 暖木桌面反射
-    const hemi = new THREE.HemisphereLight(0xfffaf0, 0xb89f78, 1.05);
+    // 达芬奇 / 卡哈尔暖旧羊皮纸手稿打光：温润天光 + 深棕案头反射，雕刻感脑沟阴影
+    const hemi = new THREE.HemisphereLight(0xfff4df, 0x735636, 1.08);
     this.scene.add(hemi);
 
-    // 主光：柔和自然窗光，雕塑般刻画脑沟阴影层次
-    const key = new THREE.DirectionalLight(0xfff6e5, 1.48);
+    // 主光：暖杏色书房窗光，刻画版画般立体的脑回明暗
+    const key = new THREE.DirectionalLight(0xfff1d6, 1.52);
     key.position.set(4.5, 6.2, 4.8);
     this.scene.add(key);
 
-    // 侧辅光：微带墨绿灰的冷调反光，避免暗部发脏
-    const fill = new THREE.DirectionalLight(0x9fb8ad, 0.62);
+    // 侧辅光：微暖灰褐补光，防止阴影死黑
+    const fill = new THREE.DirectionalLight(0xc2a988, 0.65);
     fill.position.set(-5.2, 2.2, 3.0);
     this.scene.add(fill);
 
-    // 轮廓背光：暖暗金色边缘光，把象牙脑轮廓从米纸背景中清晰托出
-    const rim = new THREE.DirectionalLight(0xd9b878, 0.78);
+    // 轮廓背光：淡赭红暖金逆光，让象牙褐脑体从古羊皮纸上优雅浮起
+    const rim = new THREE.DirectionalLight(0xe0bc89, 0.85);
     rim.position.set(-2.5, 3.8, -5.5);
     this.scene.add(rim);
 
-    const bottom = new THREE.PointLight(0xd2bd96, 0.65, 12);
+    const bottom = new THREE.PointLight(0xb89566, 0.65, 12);
     bottom.position.set(0, -3.0, 0);
     this.scene.add(bottom);
   }
 
   private setupVitrineBackdrop(): void {
-    // 复古黄铜解剖图谱同心刻度环
+    // 古典铜版画深褐 + 赭红同心刻度环
     const ringGeo = new THREE.RingGeometry(1.16, 1.185, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x9b7738,
+      color: 0x3b2615,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.45,
       side: THREE.DoubleSide,
     });
     const ring = new THREE.Mesh(ringGeo, ringMat);
@@ -170,9 +170,9 @@ export class BrainScene {
 
     const outerRingGeo = new THREE.RingGeometry(1.54, 1.552, 96);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0x1f4035,
+      color: 0x7d2517,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.28,
       side: THREE.DoubleSide,
     });
     const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
@@ -182,9 +182,9 @@ export class BrainScene {
 
     const innerRingGeo = new THREE.RingGeometry(0.76, 0.77, 72);
     const innerRingMat = new THREE.MeshBasicMaterial({
-      color: 0x9b7738,
+      color: 0x3b2615,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.26,
       side: THREE.DoubleSide,
     });
     const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
@@ -192,11 +192,11 @@ export class BrainScene {
     innerRing.position.y = -1.2;
     this.scene.add(innerRing);
 
-    // 十字方位细线（仿古医学插画坐标线）
+    // 十字方位细线（仿古达芬奇解剖图谱坐标线）
     const crossMat = new THREE.LineBasicMaterial({
-      color: 0x8f713a,
+      color: 0x3b2615,
       transparent: true,
-      opacity: 0.2,
+      opacity: 0.24,
     });
     const crossPts = [
       new THREE.Vector3(-1.82, -1.2, 0),
@@ -207,23 +207,22 @@ export class BrainScene {
     const crossGeo = new THREE.BufferGeometry().setFromPoints(crossPts);
     this.scene.add(new THREE.LineSegments(crossGeo, crossMat));
 
-    // 柔和圆形金尘贴图
+    // 柔和圆形金棕墨尘
     const dotCanvas = document.createElement('canvas');
     dotCanvas.width = 32;
     dotCanvas.height = 32;
     const dotCtx = dotCanvas.getContext('2d');
     if (dotCtx) {
       const grad = dotCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, 'rgba(155, 119, 56, 0.65)');
-      grad.addColorStop(0.5, 'rgba(155, 119, 56, 0.2)');
-      grad.addColorStop(1, 'rgba(155, 119, 56, 0)');
+      grad.addColorStop(0, 'rgba(62, 38, 18, 0.55)');
+      grad.addColorStop(0.5, 'rgba(125, 37, 23, 0.18)');
+      grad.addColorStop(1, 'rgba(125, 37, 23, 0)');
       dotCtx.fillStyle = grad;
       dotCtx.fillRect(0, 0, 32, 32);
     }
     const dotTexture = new THREE.CanvasTexture(dotCanvas);
 
-    // 书房阳光里的轻微浮尘
-    const particleCount = 75;
+    const particleCount = 70;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       const r = 2.8 + Math.random() * 4.8;
@@ -237,10 +236,10 @@ export class BrainScene {
     pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const pMat = new THREE.PointsMaterial({
       map: dotTexture,
-      color: 0xa07c3c,
+      color: 0x5c3a1e,
       size: 0.055,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.42,
       depthWrite: false,
     });
     this.scene.add(new THREE.Points(pGeo, pMat));
@@ -470,12 +469,12 @@ export class BrainScene {
     }
 
     if (isOuterCortex) {
-      // 古董象牙石膏 / 硫酸描图纸质感，在暖米纸上凸显清晰脑沟阴影
+      // 达芬奇钢笔淡彩象牙石膏质感，在深旧羊皮纸上层次分明
       return new THREE.MeshStandardMaterial({
-        color: new THREE.Color(0xd8cbb2),
-        emissive: new THREE.Color(0x3d3221),
-        emissiveIntensity: 0.04,
-        roughness: 0.64,
+        color: new THREE.Color(0xd1be9e),
+        emissive: new THREE.Color(0x302112),
+        emissiveIntensity: 0.05,
+        roughness: 0.66,
         metalness: 0.02,
         transparent: true,
         opacity: this.cortexOpacity,
