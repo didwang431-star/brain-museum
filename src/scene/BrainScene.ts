@@ -548,14 +548,21 @@ export class BrainScene {
     this.targetCortexOpacity = autoOpacity;
     this.callbacks.onOpacityAutoChange?.(autoOpacity);
 
-    // 镜头温和飞近并保持完整优雅的大脑轮廓在左右栏之间
+    // 镜头温和飞近：桌面端微偏右避让右侧阅读卡，手机竖屏拉远并把目标点下移，让完整高亮脑区停在上半屏正中
     const center = this.regionCenters.get(regionId) ?? DEFAULT_TARGET;
     const [ox, oy, oz] = exhibit.cameraOffset;
-    const endPos = center.clone().add(new THREE.Vector3(ox * 1.28, oy * 1.24, oz * 1.28));
+    const isMobile = window.innerWidth <= 900;
+    const distMul = isMobile ? 1.88 : 1.28;
+    const endPos = center.clone().add(new THREE.Vector3(ox * distMul, oy * (isMobile ? 1.55 : 1.24), oz * distMul));
 
-    const viewDir = new THREE.Vector3().subVectors(center, endPos).normalize();
-    const rightVec = new THREE.Vector3().crossVectors(viewDir, new THREE.Vector3(0, 1, 0)).normalize();
-    const adjustedTarget = center.clone().addScaledVector(rightVec, 0.32);
+    const adjustedTarget = center.clone();
+    if (isMobile) {
+      adjustedTarget.y -= 0.78;
+    } else {
+      const viewDir = new THREE.Vector3().subVectors(center, endPos).normalize();
+      const rightVec = new THREE.Vector3().crossVectors(viewDir, new THREE.Vector3(0, 1, 0)).normalize();
+      adjustedTarget.addScaledVector(rightVec, 0.32);
+    }
 
     this.animateCameraTo(endPos, adjustedTarget, 820);
     this.applyMaterialStates();

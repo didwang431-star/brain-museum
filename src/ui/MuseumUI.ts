@@ -21,6 +21,9 @@ export class MuseumUI {
   private callbacks: UICallbacks;
 
   private navEl = document.getElementById('region-nav')!;
+  private dockEl = document.getElementById('control-dock')!;
+  private mobileDockBtn = document.getElementById('btn-mobile-dock');
+  private mobileDockLabel = document.getElementById('mobile-dock-label');
   private sliderEl = document.getElementById('cortex-opacity') as HTMLInputElement;
   private sliderValueEl = document.getElementById('cortex-opacity-value')!;
   private passthroughHintEl = document.getElementById('passthrough-hint')!;
@@ -57,8 +60,34 @@ export class MuseumUI {
 
     this.renderNav();
     this.injectSecondaryToggle();
+    this.initMobileDock();
     this.bindEvents();
     this.updateOpacityUI(Number(this.sliderEl.value) / 100);
+  }
+
+  private isMobileViewport(): boolean {
+    return window.innerWidth <= 900;
+  }
+
+  private setMobileDockOpen(open: boolean): void {
+    this.dockEl.classList.toggle('mobile-open', open);
+    this.mobileDockBtn?.setAttribute('aria-expanded', String(open));
+    if (this.mobileDockLabel) {
+      this.mobileDockLabel.textContent = open ? '收起目录' : '九大脑区目录 · 透明度';
+    }
+  }
+
+  private initMobileDock(): void {
+    this.setMobileDockOpen(false);
+    this.mobileDockBtn?.addEventListener('click', () => {
+      const willOpen = !this.dockEl.classList.contains('mobile-open');
+      this.setMobileDockOpen(willOpen);
+    });
+    window.addEventListener('resize', () => {
+      if (!this.isMobileViewport()) {
+        this.setMobileDockOpen(false);
+      }
+    });
   }
 
   private renderNav(): void {
@@ -79,6 +108,9 @@ export class MuseumUI {
         </span>
       `;
       btn.addEventListener('click', () => {
+        if (this.isMobileViewport()) {
+          this.setMobileDockOpen(false);
+        }
         this.callbacks.onSelectRegion(region.id);
       });
       this.navEl.appendChild(btn);
@@ -185,10 +217,15 @@ export class MuseumUI {
     if (!region) {
       this.cardEl.classList.add('hidden');
       this.mascotEl?.classList.remove('card-open');
+      this.mobileDockBtn?.classList.remove('hidden');
       return;
     }
 
     this.mascotEl?.classList.add('card-open');
+    if (this.isMobileViewport()) {
+      this.setMobileDockOpen(false);
+      this.mobileDockBtn?.classList.add('hidden');
+    }
 
     this.cardEl.style.setProperty('--card-accent', region.color);
     const timelineHtml = region.timeline

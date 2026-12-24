@@ -117,8 +117,20 @@
         </div>
       </header>
 
+      <!-- 移动端折叠目录按钮（桌面端自动隐藏） -->
+      <button
+        id="btn-mobile-dock"
+        class="mobile-dock-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="control-dock"
+      >
+        <span class="mobile-dock-icon">☰</span>
+        <span id="mobile-dock-label">九大脑区目录 · 透明度</span>
+      </button>
+
       <!-- 左侧手稿编目导航 & 透明度滑块 -->
-      <aside class="control-dock" aria-label="展品与视图控制">
+      <aside id="control-dock" class="control-dock" aria-label="展品与视图控制">
         <section class="dock-section">
           <div class="dock-label-row">
             <span class="dock-label">九大脑区图谱</span>
